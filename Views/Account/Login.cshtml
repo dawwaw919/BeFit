@@ -1,0 +1,26 @@
+@model LoginDto
+@{
+    ViewData["Title"] = "Logowanie";
+}
+
+<h1>Logowanie</h1>
+
+<div class="form">
+    <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <div class="field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" class="error"></span>
+        </div>
+
+        <button type="submit" class="btn main">Zaloguj</button>
+    </form>
+</div>

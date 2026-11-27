@@ -1,0 +1,19 @@
+@model ExerciseType
+@{
+    ViewData["Title"] = "Usuwanie typu ćwiczenia";
+}
+
+<h1>Usuwanie typu ćwiczenia</h1>
+
+<h4 class="error">Czy na pewno chcesz usunąć ten typ ćwiczenia?</h4>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd>@Model.Name</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn danger">Usuń</button>
+    <a asp-action="Index" class="btn">Anuluj</a>
+</form>

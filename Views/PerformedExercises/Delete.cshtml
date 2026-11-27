@@ -1,0 +1,33 @@
+@model PerformedExercise
+@{
+    ViewData["Title"] = "Usuwanie ćwiczenia";
+}
+
+<h1>Usuwanie wykonanego ćwiczenia</h1>
+
+<h4 class="error">Czy na pewno chcesz usunąć ten wpis?</h4>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.TrainingSessionId)</dt>
+    <dd>
+        @Model.TrainingSession.StartTime.ToString("yyyy-MM-dd HH:mm") - @Model.TrainingSession.EndTime.ToString("HH:mm")
+    </dd>
+
+    <dt>@Html.DisplayNameFor(model => model.ExerciseTypeId)</dt>
+    <dd>@Model.ExerciseType.Name</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.Weight)</dt>
+    <dd>@Model.Weight</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.Sets)</dt>
+    <dd>@Model.Sets</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.RepsPerSet)</dt>
+    <dd>@Model.RepsPerSet</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn danger">Usuń</button>
+    <a asp-action="Index" class="btn">Anuluj</a>
+</form>

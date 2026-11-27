@@ -1,0 +1,30 @@
+@model PerformedExercise
+@{
+    ViewData["Title"] = "Szczegóły ćwiczenia";
+}
+
+<h1>Szczegóły wykonanego ćwiczenia</h1>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.TrainingSessionId)</dt>
+    <dd>
+        @Model.TrainingSession.StartTime.ToString("yyyy-MM-dd HH:mm") - @Model.TrainingSession.EndTime.ToString("HH:mm")
+    </dd>
+
+    <dt>@Html.DisplayNameFor(model => model.ExerciseTypeId)</dt>
+    <dd>@Model.ExerciseType.Name</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.Weight)</dt>
+    <dd>@Model.Weight</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.Sets)</dt>
+    <dd>@Model.Sets</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.RepsPerSet)</dt>
+    <dd>@Model.RepsPerSet</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn main">Edytuj</a>
+    <a asp-action="Index" class="btn">Wróć do listy</a>
+</div>

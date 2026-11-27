@@ -1,0 +1,19 @@
+@model TrainingSession
+@{
+    ViewData["Title"] = "Szczegóły sesji";
+}
+
+<h1>Szczegóły sesji treningowej</h1>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.StartTime)</dt>
+    <dd>@Model.StartTime.ToString("yyyy-MM-dd HH:mm")</dd>
+
+    <dt>@Html.DisplayNameFor(model => model.EndTime)</dt>
+    <dd>@Model.EndTime.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn main">Edytuj</a>
+    <a asp-action="Index" class="btn">Wróć do listy</a>
+</div>

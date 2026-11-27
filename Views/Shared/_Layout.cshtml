@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BeFit</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" asp-controller="Home" asp-action="Index">BeFit</a>
+        <a asp-controller="ExerciseTypes" asp-action="Index">Typy ćwiczeń</a>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="TrainingSessions" asp-action="Index">Moje sesje</a>
+            <a asp-controller="PerformedExercises" asp-action="Index">Moje ćwiczenia</a>
+            <a asp-controller="Stats" asp-action="Index">Statystyki</a>
+        }
+        <span class="spacer"></span>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <span>@User.Identity.Name</span>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="linkbutton">Wyloguj</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Register">Rejestracja</a>
+            <a asp-controller="Account" asp-action="Login">Logowanie</a>
+        }
+    </nav>
+
+    <main>
+        @if (TempData["Error"] != null)
+        {
+            <p class="warning">@TempData["Error"]</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<h1>BeFit</h1>
+<p>Prosty dziennik treningowy.</p>
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <p>
+        <a asp-controller="Account" asp-action="Login">Zaloguj się</a> lub
+        <a asp-controller="Account" asp-action="Register">załóż konto</a>, aby zapisywać swoje treningi.
+    </p>
+}

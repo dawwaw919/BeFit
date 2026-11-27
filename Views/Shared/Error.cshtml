@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Błąd";
+}
+
+<h1 class="error">Wystąpił błąd.</h1>
+<h2 class="error">Nie udało się zrealizować Twojego żądania.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Identyfikator żądania:</strong> <code>@Model.RequestId</code>
+    </p>
+}

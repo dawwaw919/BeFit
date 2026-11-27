@@ -1,0 +1,57 @@
+@model PerformedExerciseDto
+@{
+    ViewData["Title"] = "Nowe ćwiczenie";
+}
+
+<h1>Nowe wykonane ćwiczenie</h1>
+
+@if (ViewBag.NoSessions == true)
+{
+    <p class="warning">
+        Nie masz jeszcze żadnej sesji treningowej.
+        <a asp-controller="TrainingSessions" asp-action="Create">Najpierw dodaj sesję</a>.
+    </p>
+}
+
+<div class="form">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <div class="field">
+            <label asp-for="TrainingSessionId"></label>
+            <select asp-for="TrainingSessionId" asp-items="ViewBag.TrainingSessionId">
+                <option value="0">-- wybierz --</option>
+            </select>
+            <span asp-validation-for="TrainingSessionId" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="ExerciseTypeId"></label>
+            <select asp-for="ExerciseTypeId" asp-items="ViewBag.ExerciseTypeId">
+                <option value="0">-- wybierz --</option>
+            </select>
+            <span asp-validation-for="ExerciseTypeId" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Weight"></label>
+            <input asp-for="Weight" step="any" />
+            <span asp-validation-for="Weight" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Sets"></label>
+            <input asp-for="Sets" />
+            <span asp-validation-for="Sets" class="error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="RepsPerSet"></label>
+            <input asp-for="RepsPerSet" />
+            <span asp-validation-for="RepsPerSet" class="error"></span>
+        </div>
+
+        <button type="submit" class="btn main">Zapisz</button>
+        <a asp-action="Index" class="btn">Anuluj</a>
+    </form>
+</div>

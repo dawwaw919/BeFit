@@ -1,0 +1,31 @@
+@model IEnumerable<ExerciseStats>
+@{
+    ViewData["Title"] = "Statystyki";
+}
+
+<h1>Moje statystyki</h1>
+<p class="muted">Ostatnie cztery tygodnie.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ExerciseName)</th>
+            <th>@Html.DisplayNameFor(model => model.TimesPerformed)</th>
+            <th>@Html.DisplayNameFor(model => model.TotalReps)</th>
+            <th>@Html.DisplayNameFor(model => model.AverageWeight)</th>
+            <th>@Html.DisplayNameFor(model => model.MaxWeight)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ExerciseName</td>
+                <td>@item.TimesPerformed</td>
+                <td>@item.TotalReps</td>
+                <td>@(item.TimesPerformed == 0 ? "-" : item.AverageWeight.ToString("0.##"))</td>
+                <td>@(item.TimesPerformed == 0 ? "-" : item.MaxWeight.ToString("0.##"))</td>
+            </tr>
+        }
+    </tbody>
+</table>

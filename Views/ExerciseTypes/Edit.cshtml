@@ -1,0 +1,21 @@
+@model ExerciseType
+@{
+    ViewData["Title"] = "Edycja typu ćwiczenia";
+}
+
+<h1>Edycja typu ćwiczenia</h1>
+
+<div class="form">
+    <form asp-action="Edit" asp-route-id="@Model.Id">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <div class="field">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="error"></span>
+        </div>
+
+        <button type="submit" class="btn main">Zapisz</button>
+        <a asp-action="Index" class="btn">Anuluj</a>
+    </form>
+</div>

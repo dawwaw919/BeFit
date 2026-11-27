@@ -1,0 +1,19 @@
+@model ExerciseType
+@{
+    ViewData["Title"] = "Szczegóły typu ćwiczenia";
+}
+
+<h1>Szczegóły typu ćwiczenia</h1>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd>@Model.Name</dd>
+</dl>
+
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn main">Edytuj</a>
+    }
+    <a asp-action="Index" class="btn">Wróć do listy</a>
+</div>
